@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Claire 💘</title>
+<style>
+body {
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Cursive','Segoe UI',sans-serif;
+    background: linear-gradient(to bottom, #2c003e, #8b008b, #ff69b4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+}
+
+#question {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap: 20px;
+    transition: opacity 1s;
+    z-index: 2;
+    background: rgba(255, 192, 203, 0.3);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(255, 105, 135, 0.6);
+}
+
+#question h1 {
+    font-size: 2.2em;
+    color: #fff0f5;
+    text-shadow: 2px 2px 10px #ff69b4;
+}
+
+#question p {
+    font-size: 1.3em;
+    color: #fff0f5;
+    text-shadow: 1px 1px 8px #ff82a9;
+    max-width: 400px;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 20px;
+    border:none;
+    border-radius: 50px;
+    cursor:pointer;
+    background: linear-gradient(45deg, #ff6b81, #ff9ac1);
+    color:white;
+    box-shadow: 0 5px 15px rgba(255,105,135,0.6);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(255,105,135,0.8);
+}
+
+#romanceContainer {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    z-index: 2;
+}
+
+.envelope {
+    position:relative;
+    width:320px;
+    height:220px;
+    background: linear-gradient(145deg, #ff5a7a, #ff82a9);
+    border-radius: 20px;
+    cursor:pointer;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+.envelope:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 30px 60px rgba(255,105,135,0.8);
+}
+.flap {
+    position:absolute;
+    width:0; height:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-top:120px solid #ff3a65;
+    transform-origin: top;
+    transition:1s;
+}
+.envelope.open .flap {
+    transform:rotateX(180deg);
+}
+.letter {
+    position:absolute;
+    width:280px;
+    height:180px;
+    background:linear-gradient(to bottom, #fff0f5, #ffe4e1);
+    color:#ff3a65;
+    left:20px;
+    top:10px;
+    border-radius:15px;
+    padding:15px;
+    font-size:13px;
+    line-height:1.3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:left;
+    transform:translateY(40px);
+    opacity:0;
+    transition:1.2s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    overflow-wrap: break-word;
+}
+.envelope.open .letter {
+    transform:translateY(-160px);
+    opacity:1;
+}
+#text {
+    white-space:pre-line;
+    overflow:hidden;
+    font-size:13px;
+    line-height:1.3;
+    max-width: 100%;
+    word-wrap: break-word;
+}
+
+.petal {
+    position:absolute;
+    font-size:16px;
+    animation:fall linear forwards;
+    opacity:.9;
+    text-shadow:0 0 8px #ffb6c1;
+    z-index: 1;
+}
+@keyframes fall {
+    0% {transform:translateY(-10vh) rotate(0deg) scale(1);}
+    100% {transform:translateY(110vh) rotate(360deg) scale(1);}
+}
+
+.star {
+    position:absolute;
+    color: #fff;
+    font-size: 10px;
+    animation: twinkle 3s infinite alternate;
+    z-index: 0;
+}
+@keyframes twinkle {
+    0% {opacity:0.3;}
+    100% {opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<div id="question">
+    <h1>Happy Valentine's Day Claire💘</h1>
+    <p>Click "Yes" or "No" for a surprise 💖💌</p>
+    <div style="display:flex; gap:20px;">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<div id="romanceContainer">
+    <div class="envelope" id="env" onclick="openLetter()">
+        <div class="flap"></div>
+        <div class="letter">
+            <div id="text"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+const romanceContainer = document.getElementById("romanceContainer");
+const envelope = document.getElementById("env");
+const text = document.getElementById("text");
+
+// Add fewer stars in the background
+for(let i=0;i<30;i++){
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random()*90 + 'vw';
+    star.style.top = Math.random()*90 + 'vh';
+    star.innerHTML = '✨';
+    document.body.appendChild(star);
+}
+
+noBtn.addEventListener("click", () => {
+    question.querySelector('p').innerHTML = '😢 Oh no... maybe next time!';
+});
+
+yesBtn.addEventListener("click", () => {
+    question.style.opacity = 0;
+    setTimeout(()=>{
+        question.style.display = 'none';
+        romanceContainer.style.display = 'flex';
+        typeWriter();
+        startPetals();
+    }, 1000);
+});
+
+let i = 0;
+const message = `Dear Claire 💘\n\nHi Claire😊, Happy Valentine's! Simple message lang for you, sana magustohan mo😊🥰\n\nI am truly grateful to meet you.\nI cherish every moment we spend together,\nand I want you to always know that I am here for you, ready to help and support you at any time.\n\nI wish you endless happiness and love, today and always. ✨💖🌸`;
+
+function typeWriter() {
+    if(i < message.length){
+        text.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 28);
+    }
+}
+
+function openLetter() {
+    envelope.classList.add("open");
+}
+
+function createPetal(){
+    const symbols = ['✨','💖','🌸'];
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+    petal.style.left = Math.random()*100+"vw";
+    petal.style.fontSize = symbols[Math.floor(Math.random()*symbols.length)] === '💖' ? '14px' : '12px';
+    petal.style.animationDuration = (Math.random()*4+5)+"s";
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),9000);
+}
+function startPetals() {
+    setInterval(createPetal, 300);
+}
+</script>
+
+</body>
+</html>
